@@ -1,0 +1,41 @@
+<app-navbar></app-navbar>
+<app-breadcrumb [pageTitle]="'Recorded Library'" [items]="[{label:'Home',link:'/'},{label:'Services'},{label:'Recorded Library'}]"></app-breadcrumb>
+
+<main>
+  <section class="svc-section">
+    <div class="svc-container">
+      <div class="svc-layout">
+        <aside class="sidebar">
+          <div class="card sidebar-card">
+            <h4>Our Services</h4>
+            <ul>
+              <li><a routerLink="/services/live-classes">Live Classes</a></li>
+              <li class="active"><a routerLink="/services/recorded-library">Recorded Library</a></li>
+              <li><a routerLink="/services/home-tuition">Home Tuition</a></li>
+              <li><a routerLink="/services/doubt-help">Doubt Help</a></li>
+            </ul>
+          </div>
+          <div class="card cta-card">
+            <h4>Let Us Know What You Need</h4>
+            <p class="muted">We are eager to help you find the right content.</p>
+            <a routerLink="/contact" class="btn btn-primary">Get in Touch</a>
+          </div>
+        </aside>
+        <div class="svc-content">
+          <h2>Curated Recorded Lessons for Self-Paced Learning</h2>
+          <p class="muted">Access our ever-growing library of recorded video lessons created by verified teachers. Learn at your own pace, revise before exams, and never miss a concept again.</p>
+          <h3>What's in the Library</h3>
+          <p class="muted">Our Recorded Library covers all major subjects for Classes 6–12 across CBSE, ICSE, and State boards. Videos are structured chapter-by-chapter for easy navigation.</p>
+          <div class="feature-list">
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Chapter-wise Videos</strong> — Structured lessons for every topic</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Exam Revision</strong> — Quick recap videos before board exams</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Concept Clarity</strong> — Deep-dive videos for complex topics</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Anytime Access</strong> — Watch on any device, anytime</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Affordable Plans</strong> — Per-video or subscription access</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

@@ -1,0 +1,472 @@
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<app-navbar [showGetStarted]="true" (getStartedClick)="openSignup('student')"></app-navbar>
+
+<!-- HERO -->
+<section class="hero-section" role="region" aria-label="Hero"
+         (mouseenter)="pauseSlider(true)" (mouseleave)="pauseSlider(false)">
+  <div class="container hero-layout">
+    <div class="slider-track">
+      @for (slide of slides; track slide.label; let i = $index) {
+        <div class="slide" [class.active]="currentSlide() === i" [attr.aria-hidden]="currentSlide() !== i">
+          <span class="hero-pill">{{ slide.label }}</span>
+          <h1 class="hero-heading">{{ slide.heading }}</h1>
+          <p class="hero-subtitle">{{ slide.subtitle }}</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" (click)="openSignup('student')">Start as Student</button>
+            <button type="button" class="btn btn-outline" (click)="openSignup('teacher')">Join as Teacher</button>
+            <a routerLink="/courses" class="btn btn-link">Browse Courses →</a>
+          </div>
+        </div>
+      }
+
+      <div class="slider-controls">
+        <button type="button" class="slider-arrow" (click)="prevSlide()" aria-label="Previous slide">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="slider-dots" role="tablist" aria-label="Slide pagination">
+          @for (slide of slides; track slide.label; let i = $index) {
+            <button type="button" class="dot" [class.active]="currentSlide() === i"
+                    (click)="goToSlide(i)" [attr.aria-label]="'Go to slide ' + (i+1)"
+                    [attr.aria-selected]="currentSlide() === i"></button>
+          }
+        </div>
+        <button type="button" class="slider-arrow" (click)="nextSlide()" aria-label="Next slide">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <aside class="hero-card card" aria-label="Platform overview">
+      <div class="hero-card-top">
+        <span class="hero-card-tag">Classes 1–12 • CBSE, ICSE &amp; State</span>
+        <span class="live-dot"><span class="pulse"></span> Verified Tutors Online</span>
+      </div>
+      <h2>One-Stop Learning Window</h2>
+      <ul class="hero-card-list">
+        <li>
+          <span class="check-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          100% background-verified educators
+        </li>
+        <li>
+          <span class="check-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Instant doubt resolution in under 5 minutes
+        </li>
+        <li>
+          <span class="check-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Scholarship aid for eligible families
+        </li>
+        <li>
+          <span class="check-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Weekly parent progress reports
+        </li>
+      </ul>
+      <div class="hero-card-footer">
+        <div>
+          <strong class="hero-metric">4.8/5</strong>
+          <span class="muted">Student Rating</span>
+        </div>
+        <div>
+          <strong class="hero-metric">1,200+</strong>
+          <span class="muted">Sessions Done</span>
+        </div>
+        <div>
+          <strong class="hero-metric">98%</strong>
+          <span class="muted">On-Time Rate</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- ABOUT SNIPPET -->
+  <section class="about-snippet" aria-labelledby="about-snippet-title">
+    <div class="container about-grid">
+      <div class="about-badge-col">
+        <div class="years-badge">
+          <span class="years-num">5+</span>
+          <span class="years-label">Years of<br>Excellence</span>
+        </div>
+      </div>
+      <div>
+        <span class="section-eyebrow">About GyanSetu</span>
+        <h2 id="about-snippet-title">Connecting students across India with verified, caring educators</h2>
+        <p class="muted">Our platform bridges the gap between Classes 1–12 learners and vetted subject specialists for 1:1 live classes, curated recorded lessons, and neighborhood home tuition — with transparent pricing and scholarship support.</p>
+        <a routerLink="/about" class="btn btn-outline" style="margin-top:12px">Read Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <span class="section-eyebrow">What We Offer</span>
+          <h2 id="services-title">Our Learning Services</h2>
+        </div>
+        <a routerLink="/courses" class="btn btn-outline">Explore All Courses</a>
+      </div>
+      <div class="services-grid">
+        <article class="card service-card" aria-labelledby="svc1">
+          <div class="svc-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 id="svc1">Live Classes</h3>
+          <p class="muted">1:1 and small-batch interactive sessions with verified teachers for any topic or chapter.</p>
+          <a routerLink="/services/live-classes" class="service-link">Learn more →</a>
+        </article>
+        <article class="card service-card" aria-labelledby="svc2">
+          <div class="svc-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </div>
+          <h3 id="svc2">Recorded Library</h3>
+          <p class="muted">Structured chapter-wise video library for revision and self-paced learning, anytime.</p>
+          <a routerLink="/services/recorded-library" class="service-link">Learn more →</a>
+        </article>
+        <article class="card service-card" aria-labelledby="svc3">
+          <div class="svc-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 id="svc3">Home Tuition</h3>
+          <p class="muted">Request a background-verified local teacher for offline home learning.</p>
+          <a routerLink="/services/home-tuition" class="service-link">Learn more →</a>
+        </article>
+        <article class="card service-card" aria-labelledby="svc4">
+          <div class="svc-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 id="svc4">Doubt Help</h3>
+          <p class="muted">Ask a question and get matched with a subject specialist within minutes.</p>
+          <a routerLink="/services/doubt-help" class="service-link">Learn more →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY TABS WITH INTERACTIVE DETAIL PANEL -->
+  <section class="section-band" aria-labelledby="category-title">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <span class="section-eyebrow">Learning Modes</span>
+          <h2 id="category-title">Live, Recorded, Offline &amp; Instant Help</h2>
+          <p class="muted" style="margin:0">Select a learning mode to see how it fits your academic goals.</p>
+        </div>
+      </div>
+      <div class="category-tabs" role="tablist" aria-label="Learning modes">
+        @for (cat of categories; track cat.id; let i = $index) {
+          <button type="button" class="cat-tab" [class.active]="activeCategory() === cat.id"
+                  (click)="activeCategory.set(cat.id)" role="tab"
+                  [attr.aria-selected]="activeCategory() === cat.id">
+            <span class="cat-num">0{{ i + 1 }}</span> {{ cat.label }}
+          </button>
+        }
+      </div>
+
+      @let detail = selectedCategoryDetail();
+      <div class="card category-panel" role="tabpanel">
+        <div class="cat-panel-main">
+          <span class="tag">{{ detail.priceHint }}</span>
+          <h3>{{ detail.label }} — {{ detail.tagline }}</h3>
+          <p class="muted">{{ detail.description }}</p>
+          <ul class="cat-highlights">
+            @for (item of detail.highlights; track item) {
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        </div>
+        <div class="cat-panel-actions">
+          <a [routerLink]="detail.route" class="btn btn-primary">Explore {{ detail.label }}</a>
+          <button type="button" class="btn btn-outline" (click)="openSignup('student')">Book Free Demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <span class="section-eyebrow">Simple Process</span>
+          <h2 id="how-title">How GyanSetu Works</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article class="card step-card">
+          <span class="step-num">01</span>
+          <h3>Tell Us Your Goal</h3>
+          <p class="muted">Choose your class, subject, and preferred learning mode—live, recorded, or home tuition.</p>
+        </article>
+        <article class="card step-card">
+          <span class="step-num">02</span>
+          <h3>Match with a Verified Tutor</h3>
+          <p class="muted">We pair you with an experienced, vetted educator who fits your schedule and budget.</p>
+        </article>
+        <article class="card step-card">
+          <span class="step-num">03</span>
+          <h3>Learn &amp; Track Progress</h3>
+          <p class="muted">Attend interactive sessions, resolve doubts fast, and monitor steady improvement.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US + QUICK BOOK -->
+  <section class="section-band" aria-labelledby="why-title">
+    <div class="container why-grid">
+      <div>
+        <span class="section-eyebrow">Why GyanSetu</span>
+        <h2 id="why-title">Your Single Window for Academic Success</h2>
+        <p class="muted">Stop juggling multiple apps and unverified listings. GyanSetu brings structured learning, reliable scheduling, and transparent fees together.</p>
+        <ul class="why-list">
+          <li>Instant teacher matching for any subject or chapter</li>
+          <li>Live status updates on your booked sessions</li>
+          <li>No follow-ups — everything managed in one place</li>
+          <li>On-time delivery of learning with quality teachers</li>
+          <li>Scholarship support for eligible students</li>
+        </ul>
+        <div style="margin-top:18px">
+          <span class="delivery-badge">98% On-Time Session Record</span>
+        </div>
+      </div>
+
+      <div class="card why-card">
+        <h3 style="margin:0 0 6px;font-size:20px">Quick Book a Session</h3>
+        <p class="muted" style="margin:0 0 16px;font-size:14px">Enter a topic to preview available verified educators.</p>
+        <form (ngSubmit)="handleQuickBook()" aria-label="Quick booking form">
+          <label class="sr-only" for="topic">Topic or chapter</label>
+          <input id="topic" name="topic" [(ngModel)]="quickTopic" required
+                 placeholder="e.g. Class 10 | Physics | Light" class="qb-input"/>
+          <label class="sr-only" for="mode">Preferred mode</label>
+          <select id="mode" name="mode" [(ngModel)]="quickMode" class="qb-input">
+            <option>Live 1:1</option>
+            <option>Small Group</option>
+            <option>Scheduled Live Class</option>
+            <option>Recorded Lesson</option>
+            <option>Home Tuition (Offline)</option>
+          </select>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px">Find Teacher</button>
+          <p class="muted" style="font-size:12px;margin-top:10px;text-align:center">Pay-per-session • Transparent pricing • Scholarship support</p>
+        </form>
+
+        @if (quickResults(); as teachers) {
+          <div class="qb-results" aria-live="polite">
+            <p class="qb-results-title">Matched tutors for <strong>{{ quickSearchedTopic() }}</strong> ({{ quickMode }}):</p>
+            @for (t of teachers; track t.name) {
+              <div class="qb-teacher">
+                <div class="qb-teacher-info">
+                  <div class="avatar-badge">{{ t.name[0] }}</div>
+                  <div>
+                    <strong>{{ t.name }}</strong> <span class="qb-rating">{{ t.rating }}</span>
+                    <div class="muted" style="font-size:12px">{{ t.qualification }} • {{ t.experience }}</div>
+                    <div class="qb-slot">Next slot: {{ t.availability }}</div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-outline qb-book-btn" (click)="openSignup('student')">Book</button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section" id="stats-section" aria-labelledby="stats-title">
+    <div class="container">
+      <span class="section-eyebrow">Proven Impact</span>
+      <h2 id="stats-title" style="margin:6px 0 28px">Numbers That Reflect Trust</h2>
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div class="stat-num">{{ statRating() }}<span class="stat-unit">/5</span></div>
+          <div class="stat-label">Average rating from 100+ students</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num">{{ statSessions() }}+</div>
+          <div class="stat-label">Learning sessions completed</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num">{{ statSatisfaction() }}<span class="stat-unit">%</span></div>
+          <div class="stat-label">Parent &amp; student satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section-band" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <span class="section-eyebrow">Community Voices</span>
+          <h2 id="testimonials-title">Trusted by Students, Parents &amp; Educators</h2>
+        </div>
+      </div>
+      <div class="testimonials-grid">
+        @for (item of testimonials; track item.author) {
+          <blockquote class="card testimonial-card">
+            <p class="testimonial-quote">“{{ item.quote }}”</p>
+            <footer class="testimonial-author">
+              <div class="avatar-badge">{{ item.author[0] }}</div>
+              <div>
+                <strong>{{ item.author }}</strong>
+                <span class="muted">{{ item.meta }}</span>
+              </div>
+            </footer>
+          </blockquote>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band" aria-label="Contact call to action">
+    <div class="container cta-band-inner">
+      <div>
+        <h2 style="margin:0;font-size:24px">Ready to Find the Right Educator?</h2>
+        <p class="muted" style="margin:6px 0 0">Book a free demo session or talk to our academic counseling team.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-outline" (click)="openSignup('student')">Sign Up Free</button>
+        <a routerLink="/contact" class="btn btn-primary">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- SIGNUP MODAL -->
+@if (modalOpen()) {
+  <div class="modal-bg open" (click)="closeSignup()" tabindex="-1" aria-modal="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close" (click)="closeSignup()" aria-label="Close">&times;</button>
+      <div class="brand-logo">
+        <div class="logo-icon-modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 16h18M4 16V8c4 0 4 4 8 4s4-4 8-4v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <strong style="font-size:1.15rem">GyanSetu</strong>
+      </div>
+
+      @if (!signupSubmitted()) {
+        <div class="signup-tabs">
+          <button type="button" [class.active]="signupRole() === 'student'" (click)="switchRole('student')">Student Signup</button>
+          <button type="button" [class.active]="signupRole() === 'teacher'" (click)="switchRole('teacher')">Teacher Signup</button>
+        </div>
+
+        @if (signupRole() === 'student') {
+          <h2 id="modal-title">Create Student Account</h2>
+          <form autocomplete="off" (ngSubmit)="submitForm('student')">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="s-username">Username</label>
+                <input id="s-username" name="username" [(ngModel)]="studentForm.username" placeholder="Choose a username"/>
+              </div>
+              <div class="form-group">
+                <label for="s-name">Full Name</label>
+                <input id="s-name" name="name" [(ngModel)]="studentForm.name" required placeholder="Your name"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="s-email">Email</label>
+              <input type="email" id="s-email" name="email" [(ngModel)]="studentForm.email" required placeholder="you@example.com"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="s-class">Class</label>
+                <select id="s-class" name="class" [(ngModel)]="studentForm.studentClass" required>
+                  <option value="">Select Class</option>
+                  <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+                  <option>11 (Sci)</option><option>11 (Comm)</option><option>11 (Arts)</option>
+                  <option>12 (Sci)</option><option>12 (Comm)</option><option>12 (Arts)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s-income">Annual Income</label>
+                <select id="s-income" name="income" [(ngModel)]="studentForm.income" required>
+                  <option value="">Select Income</option>
+                  <option value="below-1lakh">Below ₹1L</option>
+                  <option value="1-3lakhs">₹1–3L</option>
+                  <option value="3-6lakhs">₹3–6L</option>
+                  <option value="6-12lakhs">₹6–12L</option>
+                  <option value="above-12lakhs">Above ₹12L</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="s-password">Password</label>
+              <input type="password" id="s-password" name="password" [(ngModel)]="studentForm.password" required minlength="6" placeholder="Min 6 characters"/>
+            </div>
+            <button class="btn btn-primary" type="submit">Sign Up as Student</button>
+          </form>
+          <div class="alt">Already have an account? <a routerLink="/login" (click)="closeSignup()">Sign in</a></div>
+        } @else {
+          <h2 id="modal-title">Apply as Verified Educator</h2>
+          <form autocomplete="off" (ngSubmit)="submitForm('teacher')">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="t-name">Full Name</label>
+                <input id="t-name" name="name" [(ngModel)]="teacherForm.name" required placeholder="Your name"/>
+              </div>
+              <div class="form-group">
+                <label for="t-email">Email</label>
+                <input type="email" id="t-email" name="email" [(ngModel)]="teacherForm.email" required placeholder="you@example.com"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="t-exp">Experience (Yrs)</label>
+                <input type="number" id="t-exp" name="experience" [(ngModel)]="teacherForm.experience" required min="0"/>
+              </div>
+              <div class="form-group">
+                <label for="t-qual">Qualification</label>
+                <input id="t-qual" name="qualification" [(ngModel)]="teacherForm.qualification" required placeholder="e.g. B.Ed"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="t-subj">Subjects You Teach</label>
+              <input id="t-subj" name="subjects" [(ngModel)]="teacherForm.subjects" required placeholder="e.g. Maths, Physics"/>
+            </div>
+            <div class="form-group">
+              <label for="t-pass">Password</label>
+              <input type="password" id="t-pass" name="password" [(ngModel)]="teacherForm.password" required minlength="6" placeholder="Min 6 characters"/>
+            </div>
+            <button class="btn btn-primary" type="submit">Sign Up as Teacher</button>
+          </form>
+          <div class="alt">Already have an account? <a routerLink="/login" (click)="closeSignup()">Sign in</a></div>
+        }
+      } @else {
+        <div class="signup-success">
+          <div class="success-check">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Registration Received</h3>
+          <p>{{ signupMessage() }}</p>
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">
+            <a routerLink="/dashboard" class="btn btn-primary" (click)="closeSignup()">Go to Dashboard</a>
+            <button type="button" class="btn btn-outline" (click)="closeSignup()">Close</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<app-footer></app-footer>

@@ -1,0 +1,26 @@
+<app-navbar></app-navbar>
+
+<app-breadcrumb [pageTitle]="'Team Members'" [items]="[{label:'Home',link:'/'},{label:'About'},{label:'Team Members'}]"></app-breadcrumb>
+
+<main>
+  <section class="team-section">
+    <div class="tm-container">
+      <div class="section-header">
+        <span class="eyebrow">MEET OUR TEAM</span>
+        <h2>People behind our success</h2>
+        <p class="muted">Our passionate team works every day to connect students with the right teachers.</p>
+      </div>
+      <div class="team-grid">
+        @for (member of members; track member.name) {
+          <div class="card team-card">
+            <div class="team-avatar" aria-hidden="true">{{ member.emoji }}</div>
+            <h3>{{ member.name }}</h3>
+            <p class="muted role">{{ member.role }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

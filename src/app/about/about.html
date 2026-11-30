@@ -1,0 +1,83 @@
+<app-navbar></app-navbar>
+
+<app-breadcrumb [pageTitle]="'About Us'" [items]="[{label:'Home',link:'/'},{label:'About'},{label:'About Us'}]"></app-breadcrumb>
+
+<main>
+  <!-- ABOUT CONTENT -->
+  <section class="about-main">
+    <div class="ab-container">
+      <div class="about-grid">
+        <div class="years-badge">
+          <span class="years-num">5+</span>
+          <span class="years-label">YEARS OF EXPERIENCE</span>
+        </div>
+        <div>
+          <span class="eyebrow">ABOUT GYANSETU</span>
+          <h2>The time is now to take your learning to new heights</h2>
+          <p class="muted">Partnering with GyanSetu could be the game-changer your learning journey needs. When it comes to education, quality and accessibility are non-negotiable. That's where our platform and experienced team of verified teachers come in.</p>
+          <p class="muted">We have a proven track record of delivering quality learning sessions that meet the highest academic standards. Our rigorous teacher verification process ensures your child learns with precision and care. Ready to unlock your full potential? Join us today and get the right teacher faster, more efficiently, and with unwavering quality.</p>
+        </div>
+      </div>
+
+      <!-- VISION & MISSION -->
+      <div class="vm-grid">
+        <div class="card vm-card">
+          <div class="vm-icon">🎯</div>
+          <h3>Our Vision</h3>
+          <p class="muted">To make quality education accessible to every student in India, regardless of geography or economic background.</p>
+        </div>
+        <div class="card vm-card">
+          <div class="vm-icon">🚀</div>
+          <h3>Our Mission</h3>
+          <p class="muted">We are committed to delivering the best learning experiences with fast teacher matching, transparent pricing, and scholarship support for deserving students.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM PREVIEW -->
+  <section class="team-preview-section">
+    <div class="ab-container">
+      <div class="section-header">
+        <span class="eyebrow">MEET OUR TEAM</span>
+        <h2>People behind our success</h2>
+      </div>
+      <div class="team-grid">
+        @for (member of teamPreview; track member.name) {
+          <div class="card team-card">
+            <div class="team-avatar" aria-hidden="true">{{ member.name[0] }}</div>
+            <h4>{{ member.name }}</h4>
+            <p class="muted role">{{ member.role }}</p>
+          </div>
+        }
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <a routerLink="/team" class="btn btn-outline">All Team Members</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="ab-container">
+      <span class="eyebrow">INTERESTING NUMBERS</span>
+      <h2 style="margin:6px 0 28px">Facts that will impress you</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">{{ statRating() }}<span class="stat-unit">/5</span></div>
+          <div class="stat-label">Rating from 100+ students</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">{{ statSessions() }}+</div>
+          <div class="stat-label">Sessions completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">{{ statSatisfaction() }}<span class="stat-unit">%</span></div>
+          <div class="stat-label">Student satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

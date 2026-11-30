@@ -1,0 +1,41 @@
+<app-navbar></app-navbar>
+<app-breadcrumb [pageTitle]="'Doubt Help'" [items]="[{label:'Home',link:'/'},{label:'Services'},{label:'Doubt Help'}]"></app-breadcrumb>
+
+<main>
+  <section class="svc-section">
+    <div class="svc-container">
+      <div class="svc-layout">
+        <aside class="sidebar">
+          <div class="card sidebar-card">
+            <h4>Our Services</h4>
+            <ul>
+              <li><a routerLink="/services/live-classes">Live Classes</a></li>
+              <li><a routerLink="/services/recorded-library">Recorded Library</a></li>
+              <li><a routerLink="/services/home-tuition">Home Tuition</a></li>
+              <li class="active"><a routerLink="/services/doubt-help">Doubt Help</a></li>
+            </ul>
+          </div>
+          <div class="card cta-card">
+            <h4>Ask a Question Now</h4>
+            <p class="muted">Get matched with an expert in minutes.</p>
+            <a routerLink="/contact" class="btn btn-primary">Get in Touch</a>
+          </div>
+        </aside>
+        <div class="svc-content">
+          <h2>Instant Doubt Resolution — Any Subject, Any Time</h2>
+          <p class="muted">Stuck on a problem? Our Doubt Help service connects you with a subject expert within minutes. Ask any question related to your syllabus and get a clear, step-by-step explanation.</p>
+          <h3>Doubt Help Range</h3>
+          <p class="muted">We support all major subjects for Classes 6–12: Mathematics, Physics, Chemistry, Biology, English, History, Geography, Economics, and more.</p>
+          <div class="feature-list">
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Instant Matching</strong> — Expert assigned within minutes</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Step-by-Step</strong> — Clear explanations, not just answers</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Any Subject</strong> — Science, Commerce, Arts, Languages</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Pay Per Doubt</strong> — No subscription required</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>24/7 Availability</strong> — Night before exams? We're here</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

@@ -1,0 +1,96 @@
+<app-navbar></app-navbar>
+
+<main class="dash-main">
+  <div class="db-container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow">STUDENT LEARNING HUB</span>
+        <h1>Welcome back, {{ studentName() }}</h1>
+        <p class="muted">Track your upcoming classes, subject progress, and quick actions in one place.</p>
+      </div>
+      <div class="dash-actions">
+        <a routerLink="/courses" class="btn btn-outline">Browse Courses</a>
+        <a routerLink="/services/doubt-help" class="btn btn-primary">Ask a Doubt</a>
+      </div>
+    </div>
+
+    <!-- SUMMARY STATS -->
+    <div class="kpi-grid">
+      <div class="card kpi-card">
+        <span class="muted">Upcoming Sessions</span>
+        <strong class="kpi-val">2</strong>
+        <span class="kpi-sub">Next at Today, 5:30 PM</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="muted">Sessions Completed</span>
+        <strong class="kpi-val">18</strong>
+        <span class="kpi-sub">98% on-time attendance</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="muted">Doubts Resolved</span>
+        <strong class="kpi-val">11</strong>
+        <span class="kpi-sub">Avg response: 4 mins</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="muted">Overall Progress</span>
+        <strong class="kpi-val">68%</strong>
+        <span class="kpi-sub">Term 1 syllabus on track</span>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- SESSIONS -->
+      <section class="card dash-panel" aria-labelledby="sessions-heading">
+        <div class="panel-head">
+          <h2 id="sessions-heading">Your Sessions</h2>
+          <div class="tab-pills">
+            <button type="button" [class.active]="activeTab() === 'upcoming'" (click)="activeTab.set('upcoming')">Upcoming</button>
+            <button type="button" [class.active]="activeTab() === 'completed'" (click)="activeTab.set('completed')">Completed</button>
+          </div>
+        </div>
+
+        <div class="session-list">
+          @for (s of sessions; track s.id) {
+            @if ((activeTab() === 'upcoming' && s.status !== 'Completed') || (activeTab() === 'completed' && s.status === 'Completed')) {
+              <div class="session-row">
+                <div>
+                  <div class="session-title">
+                    <span class="subject-tag">{{ s.subject }}</span>
+                    <strong>{{ s.topic }}</strong>
+                  </div>
+                  <p class="muted" style="margin:4px 0 0;font-size:13px">
+                    With {{ s.teacher }} • {{ s.mode }} • {{ s.time }}
+                  </p>
+                </div>
+                <span class="status-badge" [class.done]="s.status === 'Completed'">{{ s.status }}</span>
+              </div>
+            }
+          }
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="card dash-panel" aria-labelledby="progress-heading">
+        <div class="panel-head">
+          <h2 id="progress-heading">Subject Progress</h2>
+          <a routerLink="/courses" class="link-sm">Add Subject</a>
+        </div>
+        <div class="progress-list">
+          @for (p of progress; track p.subject) {
+            <div class="progress-item">
+              <div class="progress-meta">
+                <strong>{{ p.subject }}</strong>
+                <span class="muted">{{ p.completed }}/{{ p.total }} chapters ({{ p.percent }}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" [style.width.%]="p.percent"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

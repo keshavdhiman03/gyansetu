@@ -1,0 +1,87 @@
+<app-navbar></app-navbar>
+
+<app-breadcrumb [pageTitle]="'Get In Touch'" [items]="[{label:'Home',link:'/'},{label:'Contact'}]"></app-breadcrumb>
+
+<main>
+  <section class="contact-section">
+    <div class="ct-container">
+
+      <!-- INFO INTRO -->
+      <div class="contact-intro">
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h2>🔑 Unlock a world of learning solutions!</h2>
+        <p class="muted">Don't let your questions linger — reach out and discover how we can help. Our team is dedicated to providing you with the support and guidance you need.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- INFO CARDS -->
+        <div class="info-col">
+          <div class="card info-card">
+            <div class="info-icon">📍</div>
+            <h4>Location</h4>
+            <p class="muted">India (Pan-India Online Platform)</p>
+          </div>
+          <div class="card info-card">
+            <div class="info-icon">📞</div>
+            <h4><a href="tel:+919358850001" class="link">+91-XXXXXXXXXX</a></h4>
+            <p class="muted">Mon to Sat: 9:00am to 6:00pm</p>
+          </div>
+          <div class="card info-card">
+            <div class="info-icon">✉️</div>
+            <h4><a href="mailto:keshavdhimankdynr@gmail.com" class="link">keshavdhimankdynr&#64;gmail.com</a></h4>
+            <p class="muted">To better connect with our team, send your mail.</p>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="card form-card">
+          <span class="eyebrow">SEND A MESSAGE</span>
+          <h3>Drop a line &amp; get a reply from our team</h3>
+
+          @if (submitted()) {
+            <div class="success-msg" role="alert">
+              ✅ Thank you! We'll get back to you soon.
+            </div>
+          } @else {
+            <form (submit)="submit($event)" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">Name</label>
+                  <input id="c-name" name="name" [(ngModel)]="form.name" required placeholder="Your name"/>
+                </div>
+                <div class="form-group">
+                  <label for="c-email">Email</label>
+                  <input type="email" id="c-email" name="email" [(ngModel)]="form.email" required placeholder="you@example.com"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-mobile">Mobile Number</label>
+                  <input type="tel" id="c-mobile" name="mobile" [(ngModel)]="form.mobile" placeholder="+91 XXXXX XXXXX"/>
+                </div>
+                <div class="form-group">
+                  <label for="c-subject">Subject</label>
+                  <select id="c-subject" name="subject" [(ngModel)]="form.subject">
+                    <option value="">Select</option>
+                    <option>Live Classes</option>
+                    <option>Recorded Library</option>
+                    <option>Home Tuition</option>
+                    <option>Doubt Help</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="c-message">Message</label>
+                <textarea id="c-message" name="message" [(ngModel)]="form.message" rows="5" placeholder="Write your message here..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+            </form>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

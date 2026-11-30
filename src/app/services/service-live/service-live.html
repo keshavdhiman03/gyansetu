@@ -1,0 +1,48 @@
+<app-navbar></app-navbar>
+<app-breadcrumb [pageTitle]="'Live Classes'" [items]="[{label:'Home',link:'/'},{label:'Services'},{label:'Live Classes'}]"></app-breadcrumb>
+
+<main>
+  <section class="svc-section">
+    <div class="svc-container">
+      <div class="svc-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <div class="card sidebar-card">
+            <h4>Our Services</h4>
+            <ul>
+              <li class="active"><a routerLink="/services/live-classes">Live Classes</a></li>
+              <li><a routerLink="/services/recorded-library">Recorded Library</a></li>
+              <li><a routerLink="/services/home-tuition">Home Tuition</a></li>
+              <li><a routerLink="/services/doubt-help">Doubt Help</a></li>
+            </ul>
+          </div>
+          <div class="card cta-card">
+            <h4>Let Us Know What You Need</h4>
+            <p class="muted">We are eager to help you find the right teacher.</p>
+            <a routerLink="/contact" class="btn btn-primary">Get in Touch</a>
+          </div>
+        </aside>
+
+        <!-- CONTENT -->
+        <div class="svc-content">
+          <h2>Our main focus is Live, Personalized Learning</h2>
+          <p class="muted">Our innovative platform and dedicated teacher network ensure outstanding learning assistance at every step. We work jointly with students to identify their needs and match them with the best-fit teacher.</p>
+
+          <h3>Live Class Range</h3>
+          <p class="muted">Our Live Class offerings include 1:1 sessions, small group classes, scheduled live lectures, and on-demand instant doubt sessions for Classes 6–12.</p>
+
+          <div class="feature-list">
+            <div class="f-item"><span class="f-icon">✅</span> <strong>1:1 Sessions</strong> — Fully personalized with a dedicated teacher</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Small Groups</strong> — Learn with 2–5 peers at reduced cost</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Scheduled Lectures</strong> — Pre-booked live sessions for chapters or full subjects</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Instant Booking</strong> — Get a teacher within minutes for urgent doubts</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>All Boards</strong> — CBSE, ICSE, State boards supported</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

@@ -1,0 +1,17 @@
+<div class="breadcrumb-banner" role="navigation" aria-label="Breadcrumb">
+  <div class="bc-container">
+    <h1 class="page-title">{{ pageTitle }}</h1>
+    <ol class="breadcrumb" aria-label="Breadcrumb">
+      @for (item of items; track item.label; let last = $last) {
+        <li [class.active]="last">
+          @if (!last && item.link) {
+            <a [routerLink]="item.link">{{ item.label }}</a>
+          } @else {
+            <span>{{ item.label }}</span>
+          }
+          @if (!last) { <span class="sep">›</span> }
+        </li>
+      }
+    </ol>
+  </div>
+</div>

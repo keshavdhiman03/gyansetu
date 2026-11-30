@@ -1,0 +1,41 @@
+<app-navbar></app-navbar>
+<app-breadcrumb [pageTitle]="'Home Tuition'" [items]="[{label:'Home',link:'/'},{label:'Services'},{label:'Home Tuition'}]"></app-breadcrumb>
+
+<main>
+  <section class="svc-section">
+    <div class="svc-container">
+      <div class="svc-layout">
+        <aside class="sidebar">
+          <div class="card sidebar-card">
+            <h4>Our Services</h4>
+            <ul>
+              <li><a routerLink="/services/live-classes">Live Classes</a></li>
+              <li><a routerLink="/services/recorded-library">Recorded Library</a></li>
+              <li class="active"><a routerLink="/services/home-tuition">Home Tuition</a></li>
+              <li><a routerLink="/services/doubt-help">Doubt Help</a></li>
+            </ul>
+          </div>
+          <div class="card cta-card">
+            <h4>Request a Home Teacher</h4>
+            <p class="muted">Tell us your location and subject needs.</p>
+            <a routerLink="/contact" class="btn btn-primary">Get in Touch</a>
+          </div>
+        </aside>
+        <div class="svc-content">
+          <h2>Verified Teachers, Right at Your Doorstep</h2>
+          <p class="muted">Our Home Tuition service connects you with verified local teachers for offline, in-person learning. Ideal for students who prefer face-to-face interaction and a structured study environment at home.</p>
+          <h3>How It Works</h3>
+          <p class="muted">Submit your location, class, subject, and availability. We match you with a nearby verified teacher and coordinate scheduling, travel, and fees transparently.</p>
+          <div class="feature-list">
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Nearby Matching</strong> — Teachers within your area</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Verified Profiles</strong> — Background-checked educators</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Travel Support</strong> — Eligible requests include travel allowance</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>Flexible Schedule</strong> — Choose your preferred days and timings</div>
+            <div class="f-item"><span class="f-icon">✅</span> <strong>All Subjects</strong> — Science, Maths, Languages, Commerce, Arts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

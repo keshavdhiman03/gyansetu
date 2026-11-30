@@ -1,0 +1,9 @@
+.breadcrumb-banner{background:var(--bg-tertiary);border-bottom:1px solid var(--border);padding:38px 0}
+.bc-container{width:100%;max-width:1160px;margin-inline:auto;padding:0 24px}
+.page-title{margin:0 0 8px;font-size:30px;font-weight:800;color:var(--text-primary)}
+.breadcrumb{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.breadcrumb li{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--text-muted)}
+.breadcrumb a{color:var(--text-muted);text-decoration:none;transition:color .18s}
+.breadcrumb a:hover{color:var(--brand)}
+.breadcrumb li.active span{color:var(--text-primary);font-weight:600}
+.sep{color:var(--border-light)}

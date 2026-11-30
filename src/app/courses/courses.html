@@ -1,0 +1,76 @@
+<app-navbar></app-navbar>
+
+<app-breadcrumb [pageTitle]="'Explore Courses'" [items]="[{label:'Home',link:'/'},{label:'Courses'}]"></app-breadcrumb>
+
+<main class="courses-main">
+  <div class="cr-container">
+    <div class="courses-header">
+      <div>
+        <span class="eyebrow">STRUCTURED PROGRAMS</span>
+        <h2>Find the Right Course for Classes 1–12</h2>
+        <p class="muted">Filter by class level, learning mode, or subject to match with verified educators.</p>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="card filters-bar">
+      <div class="filter-field search-field">
+        <label for="course-search">Search subject, topic, or teacher</label>
+        <input id="course-search" type="search" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
+               placeholder="e.g. Physics, Mathematics, Python..." />
+      </div>
+      <div class="filter-field">
+        <label for="level-select">Class Level</label>
+        <select id="level-select" [ngModel]="selectedLevel()" (ngModelChange)="selectedLevel.set($event)">
+          @for (lvl of levels; track lvl) {
+            <option [value]="lvl">{{ lvl }}</option>
+          }
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="mode-select">Learning Mode</label>
+        <select id="mode-select" [ngModel]="selectedMode()" (ngModelChange)="selectedMode.set($event)">
+          @for (m of modes; track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    @if (filteredCourses().length === 0) {
+      <div class="card empty-state">
+        <h3>No matching courses found</h3>
+        <p class="muted">Try clearing your search or switching the class/mode filters.</p>
+        <button type="button" class="btn btn-primary" (click)="resetFilters()">Reset Filters</button>
+      </div>
+    } @else {
+      <div class="courses-grid">
+        @for (course of filteredCourses(); track course.id) {
+          <article class="card course-card">
+            <div class="course-top">
+              <span class="badge-mode">{{ course.mode }}</span>
+              <span class="course-rating">{{ course.rating }}</span>
+            </div>
+            <h3>{{ course.title }}</h3>
+            <p class="course-meta">{{ course.classRange }} • By {{ course.teacher }}</p>
+            <p class="muted course-desc">{{ course.description }}</p>
+            <div class="course-footer">
+              <strong class="course-price">{{ course.price }}</strong>
+              @if (enrolledCourseId() === course.id) {
+                <span class="enrolled-pill">✓ Demo Requested</span>
+              } @else {
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btn btn-primary btn-sm" (click)="enroll(course.id)">Book Demo</button>
+                  <a routerLink="/contact" class="btn btn-outline btn-sm">Enquire</a>
+                </div>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</main>
+
+<app-footer></app-footer>
